@@ -35,12 +35,12 @@ Howl.dev is a software studio building native apps for macOS, Windows and Androi
 
 ## `$ ls -la ./projects`
 
-| # | Project | What it is | Platforms | Built with |
-|:-:|---|---|---|:-:|
-| 01 | [**Droply**](https://github.com/dev-howl/Droply) | Peer-to-peer file and folder sharing, with a browser preview | macOS · Windows · Android | ![JavaScript](https://img.shields.io/badge/-JavaScript-0B2A55?style=flat-square&logoColor=70B8F2) |
-| 02 | [**Haven**](https://github.com/dev-howl/Haven) | Minimal lossless desktop audio player | macOS · Windows | ![Rust](https://img.shields.io/badge/-Rust-0B2A55?style=flat-square&logoColor=70B8F2) |
-| 03 | [**Fade Out**](https://github.com/dev-howl/fade-out) | A native per-app audio mixer | macOS · Windows | ![Swift](https://img.shields.io/badge/-Swift-0B2A55?style=flat-square&logoColor=70B8F2) |
-| 04 | [**Skycard**](https://github.com/dev-howl/Skycard) | More than a weather app, with a browser preview | macOS · Windows · Android | ![HTML](https://img.shields.io/badge/-HTML-0B2A55?style=flat-square&logoColor=70B8F2) |
+| # | Project | What it is | Platforms | Languages |
+|:-:|---|---|---|---|
+| 01 | [**Droply**](https://github.com/dev-howl/Droply) | Peer-to-peer file and folder sharing, with a browser preview | macOS · Windows · Android | JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, NSIS |
+| 02 | [**Haven**](https://github.com/dev-howl/Haven) | Minimal lossless desktop audio player | macOS · Windows | Rust, Python, PowerShell, Bash |
+| 03 | [**Fade Out**](https://github.com/dev-howl/fade-out) | A native per-app audio mixer | macOS · Windows | Swift |
+| 04 | [**Skycard**](https://github.com/dev-howl/Skycard) | More than a weather app, with a browser preview | macOS · Windows · Android | HTML, CSS, JavaScript, Rust, Swift, Java |
 
 ## `$ contact`
 

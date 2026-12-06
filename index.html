@@ -85,7 +85,7 @@
   /* project list */
   .hint{color:var(--faint);font-size:12.5px;margin:6px 0 0}
   .list{list-style:none;margin:10px 0 0;padding:0}
-  .row{display:grid;grid-template-columns:28px minmax(110px,172px) minmax(0,1fr) 200px 112px;column-gap:20px;align-items:center;padding:18px 0;border-top:1px dashed var(--line-strong);position:relative;transition:background .15s}
+  .row{display:grid;grid-template-columns:28px minmax(110px,172px) minmax(0,1fr) 200px 150px;column-gap:20px;align-items:center;padding:18px 0;border-top:1px dashed var(--line-strong);position:relative;transition:background .15s}
   .row:hover{background:linear-gradient(90deg,rgba(112,184,242,.07),transparent 70%)}
   .num{color:var(--faint);font-size:13px}
   .proj{font-size:17px;font-weight:700;color:var(--text);justify-self:start;transition:color .15s;cursor:pointer;background:none;border:0;padding:0;font-family:inherit;text-align:left}
@@ -94,7 +94,12 @@
   .row:hover .proj::after,.proj:focus-visible::after{opacity:1}
   .desc{color:var(--dim);font-size:13px;line-height:1.6}
   .plat{color:var(--text);font-size:13px;white-space:nowrap}
-  .lang{justify-self:end;width:110px;text-align:center;border:1px solid rgba(112,184,242,.55);color:var(--accent);border-radius:6px;padding:3px 0;font-size:12px}
+  .langs{justify-self:end;display:flex;align-items:center;gap:6px}
+  .lang{min-width:96px;text-align:center;border:1px solid rgba(112,184,242,.55);color:var(--accent);border-radius:6px;padding:3px 10px;font-size:12px}
+  .more{color:var(--dim);font-size:12px;border:1px dashed var(--line-strong);border-radius:6px;padding:3px 7px;cursor:help}
+  .r-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line);flex:none;font-size:12px;color:var(--dim)}
+  .r-meta .chip{padding:2px 10px;font-size:12px}
+  .r-meta:empty{display:none}
   .total{color:var(--faint);font-size:12.5px;margin-top:12px}
 
   /* sections */
@@ -159,7 +164,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:1080px){
-    .row{grid-template-columns:28px minmax(100px,150px) minmax(0,1fr) 112px}
+    .row{grid-template-columns:28px minmax(100px,150px) minmax(0,1fr) 150px}
     .plat{display:none}
   }
   @media (max-width:820px){
@@ -173,7 +178,8 @@
     .row{grid-template-columns:28px 1fr auto;row-gap:8px;padding:16px 0}
     .desc{grid-column:2 / -1;grid-row:2}
     .plat{display:block;grid-column:2;grid-row:3;font-size:12px;color:var(--dim)}
-    .lang{grid-column:3;grid-row:3;width:auto;padding:3px 12px}
+    .langs{grid-column:3;grid-row:3}
+    .lang{min-width:0}
     .proj{grid-column:2;grid-row:1}
     .num{grid-row:1}
     .kv{grid-template-columns:1fr;gap:6px}
@@ -247,6 +253,7 @@
     <a class="r-btn" id="r-gh" href="#" target="_blank" rel="noopener">GitHub ↗</a>
     <button class="r-btn" id="r-close" type="button" aria-label="Close README">✕ esc</button>
   </div>
+  <div class="r-meta" id="r-meta"></div>
   <div class="r-body" id="r-body" tabindex="-1"></div>
 </dialog>
 
@@ -260,13 +267,13 @@
   var CONTACT_URL = "mailto:howldev.io@gmail.com";  // Contact button target
 
   var PROJECTS = [
-    {slug:"droply",   name:"Droply",   repo:"Droply",   lang:"JavaScript", plat:"macOS · Windows · Android",
+    {slug:"droply",   name:"Droply",   repo:"Droply",   langs:["JavaScript","TypeScript","HTML","CSS","Kotlin","SQL","NSIS"], plat:"macOS · Windows · Android",
      desc:"Peer-to-peer file and folder sharing for macOS, Windows and Android, with a browser preview."},
-    {slug:"haven",    name:"Haven",    repo:"Haven",    lang:"Rust",       plat:"macOS · Windows",
+    {slug:"haven",    name:"Haven",    repo:"Haven",    langs:["Rust","Python","PowerShell","Bash"], plat:"macOS · Windows",
      desc:"Minimal lossless desktop audio player for macOS and Windows."},
-    {slug:"fade-out", name:"Fade Out", repo:"fade-out", lang:"Swift",      plat:"macOS · Windows",
+    {slug:"fade-out", name:"Fade Out", repo:"fade-out", langs:["Swift"], plat:"macOS · Windows",
      desc:"A native per-app audio mixer for macOS and Windows."},
-    {slug:"skycard",  name:"Skycard",  repo:"Skycard",  lang:"HTML",       plat:"macOS · Windows · Android",
+    {slug:"skycard",  name:"Skycard",  repo:"Skycard",  langs:["HTML","CSS","JavaScript","Rust","Swift","Java"], plat:"macOS · Windows · Android",
      desc:"More than a weather app for macOS, Windows and Android, with a browser preview."}
   ];
   /* ================================== */
@@ -292,7 +299,8 @@
         '<a class="proj" href="#p/'+esc(p.slug)+'" data-slug="'+esc(p.slug)+'" title="Read the '+esc(p.name)+' README">'+esc(p.name)+'</a>'+
         '<span class="desc">'+esc(p.desc||"")+'</span>'+
         '<span class="plat">'+esc(p.plat||"")+'</span>'+
-        '<span class="lang">'+esc(p.lang||"—")+'</span>'+
+        '<span class="langs"><span class="lang">'+esc((p.langs&&p.langs[0])||"—")+'</span>'+
+          (p.langs&&p.langs.length>1?'<span class="more" title="'+esc(p.langs.join(", "))+'">+'+(p.langs.length-1)+'</span>':'')+'</span>'+
       '</li>';
     }).join("");
     $("#total").textContent = "total "+PROJECTS.length;
@@ -313,7 +321,7 @@
         var n = r.name.toLowerCase();
         if(r.fork || r.archived || r.private || n===SITE_REPO || n===".github" || n===ORG || known.indexOf(n)>-1) return;
         PROJECTS.push({slug:n, name:r.name.replace(/[-_]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()}),
-                       repo:r.name, lang:r.language||"—", plat:"", desc:r.description||"See the README for details."});
+                       repo:r.name, langs:r.language?[r.language]:[], plat:"", desc:r.description||"See the README for details."});
         added++;
       });
       if(added){ renderList(); }
@@ -344,15 +352,14 @@
 
   /* ---------- README fetching + rendering ---------- */
   function getReadme(repo){
-    var key="readme:"+repo, c=store.get(key);
-    if(c!==null) return Promise.resolve(c);
-    var raw="https://raw.githubusercontent.com/"+ORG+"/"+encodeURIComponent(repo)+"/HEAD/README.md";
+    // no local caching: a unique query string bypasses GitHub's ~5 min raw CDN cache, so edits show up immediately
+    var raw="https://raw.githubusercontent.com/"+ORG+"/"+encodeURIComponent(repo)+"/HEAD/README.md?nocache="+Date.now();
     var api="https://api.github.com/repos/"+ORG+"/"+encodeURIComponent(repo)+"/readme";
-    return fetch(raw).then(function(r){if(!r.ok) throw 0; return r.text()})
+    return fetch(raw,{cache:"no-store"}).then(function(r){if(!r.ok) throw 0; return r.text()})
       .catch(function(){
-        return fetch(api,{headers:{Accept:"application/vnd.github.raw+json"}}).then(function(r){if(!r.ok) throw 0; return r.text()});
+        return fetch(api,{cache:"no-store",headers:{Accept:"application/vnd.github.raw+json"}}).then(function(r){if(!r.ok) throw 0; return r.text()});
       })
-      .then(function(t){store.set(key,t); return t});
+      ;
   }
 
   function slugify(t){return t.toLowerCase().trim().replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-")}
@@ -386,7 +393,7 @@
   }
 
   /* ---------- reader dialog ---------- */
-  var dlg=$("#reader"), body=$("#r-body"), ttl=$("#r-title"), gh=$("#r-gh");
+  var dlg=$("#reader"), meta=$("#r-meta"), body=$("#r-body"), ttl=$("#r-title"), gh=$("#r-gh");
   var current=null, lastFocus=null;
 
   function findProject(slug){return PROJECTS.filter(function(p){return p.slug===slug})[0]}
@@ -397,6 +404,7 @@
     ttl.innerHTML = 'howl@dev:~/projects/<b>'+esc(p.repo)+'</b>$ cat README.md';
     gh.href = "https://github.com/"+ORG+"/"+p.repo;
     body.innerHTML = '<div class="r-status"><div class="prompt">curl -s README.md<span class="cursor" aria-hidden="true"></span></div></div>';
+    meta.innerHTML = (p.langs&&p.langs.length) ? 'languages:'+p.langs.map(function(l){return '<span class="chip">'+esc(l)+'</span>'}).join('') : '';
     body.scrollTop = 0;
     if(!dlg.open){ lastFocus=document.activeElement; dlg.showModal(); }
     document.title = p.name+" — Howl.dev";
