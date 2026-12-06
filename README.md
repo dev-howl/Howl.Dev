@@ -15,16 +15,8 @@
   <img src="https://img.shields.io/badge/Swift-0B2A55?style=for-the-badge&logo=swift&logoColor=70B8F2" alt="Swift">
   <img src="https://img.shields.io/badge/JavaScript-0B2A55?style=for-the-badge&logo=javascript&logoColor=70B8F2" alt="JavaScript">
   <img src="https://img.shields.io/badge/TypeScript-0B2A55?style=for-the-badge&logo=typescript&logoColor=70B8F2" alt="TypeScript">
-  <img src="https://img.shields.io/badge/HTML-0B2A55?style=for-the-badge&logo=html5&logoColor=70B8F2" alt="HTML">
-  <img src="https://img.shields.io/badge/CSS-0B2A55?style=for-the-badge&logoColor=70B8F2" alt="CSS">
   <img src="https://img.shields.io/badge/Kotlin-0B2A55?style=for-the-badge&logo=kotlin&logoColor=70B8F2" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Java-0B2A55?style=for-the-badge&logo=openjdk&logoColor=70B8F2" alt="Java">
   <img src="https://img.shields.io/badge/C-0B2A55?style=for-the-badge&logo=c&logoColor=70B8F2" alt="C">
-  <img src="https://img.shields.io/badge/Python-0B2A55?style=for-the-badge&logo=python&logoColor=70B8F2" alt="Python">
-  <img src="https://img.shields.io/badge/Bash-0B2A55?style=for-the-badge&logo=gnubash&logoColor=70B8F2" alt="Bash">
-  <img src="https://img.shields.io/badge/PowerShell-0B2A55?style=for-the-badge&logoColor=70B8F2" alt="PowerShell">
-  <img src="https://img.shields.io/badge/SQL-0B2A55?style=for-the-badge&logoColor=70B8F2" alt="SQL">
-  <img src="https://img.shields.io/badge/NSIS-0B2A55?style=for-the-badge&logoColor=70B8F2" alt="NSIS">
 </p>
 <p>
   <img src="https://img.shields.io/badge/macOS-4682BE?style=flat-square&logo=apple&logoColor=white" alt="macOS">
