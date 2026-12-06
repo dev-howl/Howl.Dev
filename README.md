@@ -38,9 +38,9 @@ Howl.dev is a software studio building native apps for macOS, Windows and Androi
 | # | Project | What it is | Platforms | Languages |
 |:-:|---|---|---|---|
 | 01 | [**Droply**](https://github.com/dev-howl/Droply) | Peer-to-peer file and folder sharing, with a browser preview | macOS · Windows · Android | JavaScript, TypeScript, HTML, CSS, Kotlin, SQL, NSIS |
-| 02 | [**Haven**](https://github.com/dev-howl/Haven) | Minimal lossless desktop audio player | macOS · Windows | Rust, Python, PowerShell, Bash |
-| 03 | [**Fade Out**](https://github.com/dev-howl/fade-out) | A native per-app audio mixer | macOS · Windows | Swift, C, Python, Bash, HTML |
-| 04 | [**Skycard**](https://github.com/dev-howl/Skycard) | More than a weather app, with a browser preview | macOS · Windows · Android | HTML, CSS, JavaScript, Rust, Swift, Java |
+| 02 | [**Fade Out**](https://github.com/dev-howl/fade-out) | A native per-app audio mixer | macOS · Windows | Swift, C, Python, Bash, HTML |
+| 03 | [**Skycard**](https://github.com/dev-howl/Skycard) | More than a weather app, with a browser preview | macOS · Windows · Android | HTML, CSS, JavaScript, Rust, Swift, Java |
+| 04 | [**Haven**](https://github.com/dev-howl/Haven) | Minimal lossless desktop audio player | macOS · Windows | Rust, Python, PowerShell, Bash |
 
 ## `$ contact`
 
