@@ -310,6 +310,8 @@
   /* ============ CONFIG ============ */
   var ORG = "dev-howl";
   var SITE_REPO = "howl.dev";                       // this website's own repo; hidden from the list
+  var AUTO_ADD_REPOS = false;                       // true = list every public repo of the org automatically
+  var HIDDEN_REPOS = [];                            // repo names never shown (only matters when AUTO_ADD_REPOS is true), e.g. ["edge-dock"]
   var CONTACT_URL = "mailto:howldev.io@gmail.com";  // Contact button target
 
   var PROJECTS = [
@@ -357,6 +359,7 @@
 
   /* Pick up any new public repos automatically (best effort, cached for the tab session). */
   function addDynamicRepos(){
+    if(!AUTO_ADD_REPOS) return;
     var key="repos:"+ORG, cached=store.get(key), p;
     p = cached ? Promise.resolve(JSON.parse(cached))
                : fetch("https://api.github.com/users/"+ORG+"/repos?per_page=100&sort=updated")
@@ -367,7 +370,7 @@
       var added = 0;
       repos.forEach(function(r){
         var n = r.name.toLowerCase();
-        if(r.fork || r.archived || r.private || n===SITE_REPO || n===".github" || n===ORG || known.indexOf(n)>-1) return;
+        if(r.fork || r.archived || r.private || n===SITE_REPO || HIDDEN_REPOS.map(function(h){return h.toLowerCase()}).indexOf(n)>-1 || n===".github" || n===ORG || known.indexOf(n)>-1) return;
         PROJECTS.push({slug:n, name:r.name.replace(/[-_]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()}),
                        repo:r.name, langs:r.language?[r.language]:[], plat:"", desc:r.description||"See the README for details."});
         added++;
