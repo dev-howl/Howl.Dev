@@ -324,7 +324,9 @@
     {slug:"skycard",  name:"Skycard",  repo:"Skycard",  langs:["HTML","CSS","JavaScript","Rust","Swift","Java"], plat:"macOS · Windows · Android",
      desc:"More than a weather app for macOS, Windows and Android, with a browser preview."},
     {slug:"haven",    name:"Haven",    repo:"Haven",    langs:["HTML","CSS","JavaScript"], plat:"macOS · Windows",
-     desc:"Minimal lossless desktop audio player for macOS and Windows."}
+     desc:"Minimal lossless desktop audio player for macOS and Windows."},
+    {slug:"scratch",  name:"Scratch",  repo:"Scratch",  langs:["Swift"], plat:"macOS 15+",
+     desc:"A multitrack recorder for Mac with audio, synth, and drum tracks."}
   ];
   /* ================================== */
 
@@ -344,7 +346,7 @@
   function renderList(){
     list.innerHTML = PROJECTS.map(function(p,i){
       var n = String(i+1).padStart(2,"0");
-      return '<li class="row">'+
+      return '<li class="row" id="'+esc(p.slug)+'">'+
         '<span class="num">'+n+'</span>'+
         '<a class="proj" href="#p/'+esc(p.slug)+'" data-slug="'+esc(p.slug)+'" title="Read the '+esc(p.name)+' README">'+esc(p.name)+'</a>'+
         '<span class="desc">'+esc(p.desc||"")+'</span>'+
