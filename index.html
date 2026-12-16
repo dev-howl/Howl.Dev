@@ -440,20 +440,38 @@
 
   function renderScratchCarousel(root,rawBase){
     var heading=root.querySelector("#screenshots");
-    if(!heading) return;
-    var imageBlock=null, node=heading.nextElementSibling;
-    while(node && !/^H[1-6]$/.test(node.tagName)){
-      var next=node.nextElementSibling;
-      if(node.querySelector && node.querySelector("img[src]")){
-        if(!imageBlock) imageBlock=node;
-        else node.remove();
+    var imageBlock=null, node;
+    if(heading){
+      node=heading.nextElementSibling;
+      while(node && !/^H[1-6]$/.test(node.tagName)){
+        var next=node.nextElementSibling;
+        if(node.querySelector && node.querySelector('img[src*="assets/screenshots/"]')){
+          if(!imageBlock) imageBlock=node;
+          else node.remove();
+        }
+        node=next;
       }
-      node=next;
+    }else{
+      var firstHeading=root.querySelector("h1");
+      node=firstHeading?firstHeading.nextElementSibling:root.firstElementChild;
+      while(node && !/^H[1-6]$/.test(node.tagName)){
+        if(node.querySelector && node.querySelector('img[src*="assets/screenshots/"]')){
+          imageBlock=node;
+          break;
+        }
+        node=node.nextElementSibling;
+      }
+      if(imageBlock){
+        heading=document.createElement("h2");
+        heading.id="screenshots";
+        heading.textContent="Screenshots";
+      }
     }
     if(!imageBlock) return;
 
     var slides=[
       {file:"scratch-main-window.png",title:"Main window",alt:"Scratch main window with a drum track"},
+      {file:"scratch-main-window-dark.png",title:"Main window · dark appearance",alt:"Scratch main window in dark appearance with drum and audio tracks"},
       {file:"scratch-synth-panel.png",title:"Synth panel",alt:"Scratch synth panel and keyboard"},
       {file:"scratch-drum-panel.png",title:"Drum pattern editor",alt:"Scratch drum pattern editor"},
       {file:"scratch-drum-roll.png",title:"Drum roll",alt:"Scratch drum roll note editor"},
@@ -549,6 +567,9 @@
       if(Math.abs(delta)>40) showSlide(index+(delta<0?1:-1));
     },{passive:true});
     imageBlock.parentNode.replaceChild(carousel,imageBlock);
+    var firstHeading=root.querySelector("h1");
+    root.insertBefore(heading,firstHeading?firstHeading.nextElementSibling:root.firstChild);
+    root.insertBefore(carousel,heading.nextSibling);
     showSlide(0);
   }
 
