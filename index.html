@@ -148,6 +148,8 @@
   .md a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(112,184,242,.35);text-underline-offset:3px}
   .md a:hover{text-decoration-color:var(--accent)}
   .md img{display:inline-block;max-width:100%;height:auto;border-radius:6px}
+  .md .scratch-dashboards{display:flex;justify-content:center;gap:clamp(8px,2vw,24px);margin-bottom:1.05em}
+  .md .scratch-dashboards img{display:block;width:min(300px,46%);aspect-ratio:1028/1009;object-fit:contain;align-self:flex-start}
   .md p>img+img,.md a>img{border-radius:3px}
   .md-carousel{max-width:760px;margin:0 auto 1.05em}
   .md-carousel-frame{position:relative;height:clamp(210px,32vh,360px);overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#060b15}
@@ -438,52 +440,28 @@
   function slugify(t){return t.toLowerCase().trim().replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-")}
   var isAbs = /^([a-z][a-z0-9+.\-]*:|\/\/|#)/i;
 
-  function renderScratchCarousel(root,rawBase){
-    var heading=root.querySelector("#screenshots");
-    var imageBlock=null, node;
-    if(heading){
-      node=heading.nextElementSibling;
-      while(node && !/^H[1-6]$/.test(node.tagName)){
-        var next=node.nextElementSibling;
-        if(node.querySelector && node.querySelector('img[src*="assets/screenshots/"]')){
-          if(!imageBlock) imageBlock=node;
-          else node.remove();
-        }
-        node=next;
-      }
-    }else{
-      var firstHeading=root.querySelector("h1");
-      node=firstHeading?firstHeading.nextElementSibling:root.firstElementChild;
-      while(node && !/^H[1-6]$/.test(node.tagName)){
-        if(node.querySelector && node.querySelector('img[src*="assets/screenshots/"]')){
-          imageBlock=node;
-          break;
-        }
-        node=node.nextElementSibling;
-      }
-      if(imageBlock){
-        heading=document.createElement("h2");
-        heading.id="screenshots";
-        heading.textContent="Screenshots";
-      }
+  function renderScratchCarousel(root){
+    var nav=root.querySelector('a[href="#get-scratch"]')?.closest("p");
+    var dashboard=root.querySelector('img[src$="/scratch-main-window.png"]')?.closest("table");
+    if(nav && dashboard){
+      var pair=document.createElement("div");
+      pair.className="scratch-dashboards";
+      dashboard.querySelectorAll("img").forEach(function(img){
+        img.loading="eager";
+        pair.appendChild(img);
+      });
+      dashboard.remove();
+      nav.after(document.createElement("hr"),pair);
     }
-    if(!imageBlock) return;
-
-    var slides=[
-      {file:"scratch-main-window.png",title:"Main window",alt:"Scratch main window with a drum track"},
-      {file:"scratch-main-window-dark.png",title:"Main window · dark appearance",alt:"Scratch main window in dark appearance with drum and audio tracks"},
-      {file:"scratch-synth-panel.png",title:"Synth panel",alt:"Scratch synth panel and keyboard"},
-      {file:"scratch-drum-panel.png",title:"Drum pattern editor",alt:"Scratch drum pattern editor"},
-      {file:"scratch-drum-roll.png",title:"Drum roll",alt:"Scratch drum roll note editor"},
-      {file:"scratch-auto-tune.png",title:"Auto Tune",alt:"Scratch Auto Tune settings"},
-      {file:"scratch-settings.png",title:"Audio settings",alt:"Scratch audio device and appearance settings"},
-      {file:"scratch-export.png",title:"Export",alt:"Scratch export dialog for WAV and MP3"},
-      {file:"scratch-save-project.png",title:"Save a project",alt:"Scratch save project dialog"},
-      {file:"scratch-save-sound.png",title:"Save a synth sound",alt:"Scratch save synth sound dialog"},
-      {file:"scratch-import-audio.png",title:"Import audio",alt:"Scratch import audio dialog"},
-      {file:"scratch-add-track-light.png",title:"Add a track · light appearance",alt:"Add Track dialog in light appearance"},
-      {file:"scratch-add-track-dark.png",title:"Add a track · dark appearance",alt:"Add Track dialog in dark appearance"}
-    ];
+    var heading=root.querySelector("#more-screenshots");
+    var imageBlock=heading && heading.nextElementSibling;
+    if(!imageBlock || !imageBlock.matches("table")) return;
+    var slides=Array.from(imageBlock.querySelectorAll("img"),function(img){
+      return {src:img.src,title:img.alt.replace(/^Scratch /,""),alt:img.alt};
+    });
+    if(!slides.length) return;
+    var browse=imageBlock.nextElementSibling;
+    if(browse && browse.querySelector('a[href$="#scratch"]')) heading.before(browse);
     var carousel=document.createElement("section");
     carousel.className="md-carousel";
     carousel.setAttribute("role","region");
@@ -534,7 +512,7 @@
     function showSlide(nextIndex){
       index=(nextIndex+slides.length)%slides.length;
       var slide=slides[index];
-      image.src=rawBase+"assets/screenshots/"+slide.file;
+      image.src=slide.src;
       image.alt=slide.alt;
       title.textContent=slide.title;
       count.textContent="Screenshot "+(index+1)+" of "+slides.length;
@@ -567,9 +545,6 @@
       if(Math.abs(delta)>40) showSlide(index+(delta<0?1:-1));
     },{passive:true});
     imageBlock.parentNode.replaceChild(carousel,imageBlock);
-    var firstHeading=root.querySelector("h1");
-    root.insertBefore(heading,firstHeading?firstHeading.nextElementSibling:root.firstChild);
-    root.insertBefore(carousel,heading.nextSibling);
     showSlide(0);
   }
 
@@ -597,7 +572,7 @@
       if(!isAbs.test(h)) a.href = new URL(h.replace(/^\.?\/+/,""),blobBase).href;
       a.target="_blank"; a.rel="noopener noreferrer";
     });
-    if(repo==="Scratch") renderScratchCarousel(root,rawBase);
+    if(repo==="Scratch") renderScratchCarousel(root);
     var wrap=document.createElement("article"); wrap.className="md"; wrap.appendChild(root);
     return wrap;
   }
